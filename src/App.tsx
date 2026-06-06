@@ -43,13 +43,6 @@ const ROOM_ICONS = ['home', 'bulb', 'drop', 'wifi'];
 const SCENES = ['Juniper', 'Circe', 'Mango', 'Scylla'];
 const WDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const FORECAST = [
-  {d:'Today', ic:'sun',   h:74, l:61},
-  {d:'Sat',   ic:'sun',   h:78, l:63},
-  {d:'Sun',   ic:'cloud', h:71, l:58},
-  {d:'Mon',   ic:'cloud', h:67, l:55},
-  {d:'Tue',   ic:'sun',   h:75, l:62},
-];
 const EVENTS: Record<number, string[]> = {
   5:  ["Mom's birthday 🎂"],
   12: ["Dentist 2pm"],
@@ -509,23 +502,6 @@ const WSecurity: React.FC = () => {
     </div>
   );
 };
-
-/* ── WIDGET: FORECAST ── */
-const WForecast: React.FC = () => (
-  <div className="card" style={{ height: '100%', padding: '12px 14px', display: 'flex', flexDirection: 'column' }}>
-    <Lbl style={{ marginBottom: 8 }}>5-Day Forecast</Lbl>
-    <div style={{ flex: 1, display: 'flex', gap: 4 }}>
-      {FORECAST.map(f => (
-        <div key={f.d} style={{ flex: 1, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5, justifyContent: 'center' }}>
-          <div style={{ fontSize: 10, color: 'var(--t2)', fontWeight: 500 }}>{f.d}</div>
-          <Ic n={f.ic} sz={15} c={f.ic === 'sun' ? 'var(--yellow)' : 'var(--blue)'} />
-          <div style={{ fontSize: 13, fontWeight: 600 }}>{f.h}°</div>
-          <div style={{ fontSize: 10, color: 'var(--t3)' }}>{f.l}°</div>
-        </div>
-      ))}
-    </div>
-  </div>
-);
 
 /* ── WIDGET: AUTOMATIONS ── */
 interface AutoItem { name: string; time: string; ic: string; on: boolean; }
