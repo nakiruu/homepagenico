@@ -10,10 +10,9 @@ homeassistant:
 # Apply "Nico Dark" from your profile or via the Themes integration.
 frontend:
   themes: !include_dir_merge_named themes/
-  # Uncomment to load custom frontend modules from HACS (optional):
-  # extra_module_url:
-  #   - /hacsintegration/frontend_latest/mushroom.js
-  #   - /hacsintegration/frontend_latest/button-card.js
+  extra_module_url:
+    - /hacsintegration/frontend_latest/mushroom.js
+    - /hacsintegration/frontend_latest/button-card.js
 
 # ── Lovelace ─────────────────────────────────────────────────────────────────
 # Puts Lovelace in YAML mode so lovelace-ui.yaml is the source of truth.
@@ -24,16 +23,15 @@ lovelace:
     # Google Fonts – Space Grotesk (used by the Nico Dark theme)
     - url: https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap
       type: css
-    # ── Optional HACS custom cards ──────────────────────────────────────────
-    # Uncomment whichever you have installed:
-    # - url: /hacsintegration/frontend_latest/mushroom.js
-    #   type: module
-    # - url: /hacsintegration/frontend_latest/button-card.js
-    #   type: module
-    # - url: /hacsintegration/frontend_latest/mini-graph-card-bundle.js
-    #   type: module
-    # - url: /hacsintegration/frontend_latest/time-date-card.js
-    #   type: module
+    # ── HACS custom cards ────────────────────────────────────────────────────
+    - url: /hacsintegration/frontend_latest/mushroom.js
+      type: module
+    - url: /hacsintegration/frontend_latest/button-card.js
+      type: module
+    - url: /hacsintegration/frontend_latest/mini-graph-card-bundle.js
+      type: module
+    - url: /hacsintegration/frontend_latest/time-date-card.js
+      type: module
 
 # ── Core Components ───────────────────────────────────────────────────────────
 http:
