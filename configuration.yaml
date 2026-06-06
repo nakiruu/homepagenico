@@ -1,0 +1,77 @@
+homeassistant:
+  name: Home
+  unit_system: imperial
+  currency: USD
+  country: US
+  customize: !include customize.yaml
+
+# ── Frontend ─────────────────────────────────────────────────────────────────
+# Loads all YAML files in themes/ and merges them as named themes.
+# Apply "Nico Dark" from your profile or via the Themes integration.
+frontend:
+  themes: !include_dir_merge_named themes/
+  # Uncomment to load custom frontend modules from HACS (optional):
+  # extra_module_url:
+  #   - /hacsintegration/frontend_latest/mushroom.js
+  #   - /hacsintegration/frontend_latest/button-card.js
+
+# ── Lovelace ─────────────────────────────────────────────────────────────────
+# Puts Lovelace in YAML mode so lovelace-ui.yaml is the source of truth.
+# Changes made in the UI will NOT be saved; edit lovelace-ui.yaml directly.
+lovelace:
+  mode: yaml
+  resources:
+    # Google Fonts – Space Grotesk (used by the Nico Dark theme)
+    - url: https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap
+      type: css
+    # ── Optional HACS custom cards ──────────────────────────────────────────
+    # Uncomment whichever you have installed:
+    # - url: /hacsintegration/frontend_latest/mushroom.js
+    #   type: module
+    # - url: /hacsintegration/frontend_latest/button-card.js
+    #   type: module
+    # - url: /hacsintegration/frontend_latest/mini-graph-card-bundle.js
+    #   type: module
+    # - url: /hacsintegration/frontend_latest/time-date-card.js
+    #   type: module
+
+# ── Core Components ───────────────────────────────────────────────────────────
+http:
+  # Uncomment and configure if using SSL / reverse proxy:
+  # ssl_certificate: /ssl/fullchain.pem
+  # ssl_key: /ssl/privkey.pem
+  # trusted_proxies:
+  #   - 192.168.1.1
+  #   - 172.30.33.0/24
+
+recorder:
+  purge_keep_days: 30
+  # Exclude noisy entities from history to keep the database small:
+  exclude:
+    domains:
+      - automation
+      - updater
+    entity_globs:
+      - sensor.date_*
+      - sensor.time_*
+
+history:
+
+logbook:
+
+sun:
+
+logger:
+  default: warning
+  logs:
+    homeassistant.components.recorder: error
+
+# ── Text to Speech ────────────────────────────────────────────────────────────
+tts:
+  - platform: google_translate
+    language: en
+
+# ── Includes ─────────────────────────────────────────────────────────────────
+automation: !include automations.yaml
+script:     !include scripts.yaml
+scene:      !include scenes.yaml

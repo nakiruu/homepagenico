@@ -1,0 +1,335 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Home Assistant Lovelace Dashboard — Nico Dark
+# ─────────────────────────────────────────────────────────────────────────────
+# Requirements:
+#   • Home Assistant 2024.3 or newer (sections view + column_span)
+#   • Theme: "Nico Dark" (see themes/nico_dark.yaml)
+#
+# Optional HACS custom cards (see configuration.yaml → lovelace.resources):
+#   • mushroom          — richer sensor/button styling
+#   • button-card       — fully custom button templates
+#   • mini-graph-card   — sparkline graphs
+#   • time-date-card    — animated clock widget
+#
+# Entity IDs below are placeholders — replace with your actual entities.
+# ─────────────────────────────────────────────────────────────────────────────
+
+title: Home
+
+views:
+  - title: Home
+    icon: mdi:home-variant
+    path: home
+    type: sections
+    max_columns: 4
+    # Set background via the Nico Dark theme; override here if needed:
+    # background: radial-gradient(ellipse at top, #1e1e22, #111113)
+
+    sections:
+
+      # ═══════════════════════════════════════════════════════════════════════
+      # SIDEBAR  (1 column)
+      # ═══════════════════════════════════════════════════════════════════════
+      - column_span: 1
+        cards:
+
+          # ── Clock & Date ─────────────────────────────────────────────────
+          - type: markdown
+            content: >
+              <div style="padding:12px 4px 6px; font-family: var(--ha-font-family, 'Space Grotesk', sans-serif);">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                  <div>
+                    <div style="font-size:48px; font-weight:300; letter-spacing:-3px; line-height:1; color:var(--primary-text-color);">
+                      {{ now().strftime('%-I') }}<span style="color:var(--divider-color)">:</span>{{ now().strftime('%M') }}
+                      <span style="font-size:14px; font-weight:500; color:var(--secondary-text-color); margin-left:6px;">{{ now().strftime('%p') }}</span>
+                    </div>
+                    <div style="margin-top:6px; font-size:12px; color:var(--secondary-text-color);">
+                      {{ now().strftime('%A, %B %-d') }}
+                    </div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:28px; font-weight:500; color:var(--primary-color);">
+                      {{ states('sensor.outdoor_temperature') | round(0) }}°
+                    </div>
+                    <div style="font-size:11px; color:var(--secondary-text-color); margin-top:3px;">
+                      {{ state_attr('weather.home', 'friendly_name') | default('Weather') }}
+                    </div>
+                    <div style="font-size:10px; color:var(--disabled-text-color); margin-top:2px;">
+                      H:{{ state_attr('weather.home', 'forecast')[0].temperature | default('--') }}°
+                      · L:{{ state_attr('weather.home', 'forecast')[0].templow | default('--') }}°
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+          # ── Weather Forecast (5-day) ──────────────────────────────────────
+          - type: weather-forecast
+            entity: weather.home
+            forecast_type: daily
+            show_forecast: true
+            name: " "
+
+          # ── Quick Actions  (2 × 2 grid) ───────────────────────────────────
+          # Replace entity IDs with your actual lights / lock / climate / media.
+          - type: grid
+            columns: 2
+            square: true
+            cards:
+              - type: button
+                entity: light.all_lights          # e.g. a light group
+                name: Lights
+                icon: mdi:lightbulb-group
+                show_state: true
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+
+              - type: button
+                entity: lock.front_door
+                name: Security
+                icon: mdi:shield-lock-outline
+                show_state: true
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+
+              - type: button
+                entity: climate.home
+                name: Climate
+                icon: mdi:thermometer-auto
+                show_state: true
+                tap_action:
+                  action: more-info
+
+              - type: button
+                entity: media_player.living_room
+                name: Music
+                icon: mdi:music-circle-outline
+                show_state: true
+                tap_action:
+                  action: more-info
+
+          # ── Todo / Task List ──────────────────────────────────────────────
+          # Requires a To-do list entity (built-in since HA 2023.11).
+          # Create one at Settings → To-do lists.
+          - type: todo-list
+            entity: todo.home_tasks
+            title: Tasks
+
+      # ═══════════════════════════════════════════════════════════════════════
+      # MAIN CONTENT  (3 columns)
+      # ═══════════════════════════════════════════════════════════════════════
+      - column_span: 3
+        cards:
+
+          # ── Header: 6 Conditional Sensor / Status Cards ───────────────────
+          # Each card is wrapped in a `conditional` card so it disappears
+          # automatically when its entity is unavailable or absent.
+          - type: grid
+            columns: 6
+            square: false
+            cards:
+
+              # 1 — Indoor Temperature
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: sensor.indoor_temperature
+                    state_not: unavailable
+                  - condition: state
+                    entity: sensor.indoor_temperature
+                    state_not: unknown
+                card:
+                  type: button
+                  entity: sensor.indoor_temperature
+                  name: Temp
+                  icon: mdi:thermometer
+                  show_state: true
+                  tap_action:
+                    action: more-info
+
+              # 2 — Humidity
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: sensor.indoor_humidity
+                    state_not: unavailable
+                  - condition: state
+                    entity: sensor.indoor_humidity
+                    state_not: unknown
+                card:
+                  type: button
+                  entity: sensor.indoor_humidity
+                  name: Humidity
+                  icon: mdi:water-percent
+                  show_state: true
+                  tap_action:
+                    action: more-info
+
+              # 3 — Front Door
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: lock.front_door
+                    state_not: unavailable
+                  - condition: state
+                    entity: lock.front_door
+                    state_not: unknown
+                card:
+                  type: button
+                  entity: lock.front_door
+                  name: Front Door
+                  icon: mdi:door-closed-lock
+                  show_state: true
+                  tap_action:
+                    action: toggle
+                  hold_action:
+                    action: more-info
+
+              # 4 — Motion Sensor
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: binary_sensor.motion_living_room
+                    state_not: unavailable
+                  - condition: state
+                    entity: binary_sensor.motion_living_room
+                    state_not: unknown
+                card:
+                  type: button
+                  entity: binary_sensor.motion_living_room
+                  name: Motion
+                  icon: mdi:motion-sensor
+                  show_state: true
+                  tap_action:
+                    action: more-info
+
+              # 5 — CO₂ / Air Quality
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: sensor.co2_concentration
+                    state_not: unavailable
+                  - condition: state
+                    entity: sensor.co2_concentration
+                    state_not: unknown
+                card:
+                  type: button
+                  entity: sensor.co2_concentration
+                  name: CO₂
+                  icon: mdi:molecule-co2
+                  show_state: true
+                  tap_action:
+                    action: more-info
+
+              # 6 — Power / Energy
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: sensor.current_power_w
+                    state_not: unavailable
+                  - condition: state
+                    entity: sensor.current_power_w
+                    state_not: unknown
+                card:
+                  type: button
+                  entity: sensor.current_power_w
+                  name: Power
+                  icon: mdi:lightning-bolt
+                  show_state: true
+                  tap_action:
+                    action: more-info
+
+          # ── 3-Column Grid ─────────────────────────────────────────────────
+          - type: grid
+            columns: 3
+            square: false
+            cards:
+
+              # ── Column 1: Calendar + placeholder button ──────────────────
+              - type: vertical-stack
+                cards:
+                  - type: calendar
+                    entities:
+                      - calendar.home          # replace with your calendar(s)
+                      - calendar.work
+                    title: Calendar
+                    initial_view: monthGrid
+
+                  - type: button
+                    name: Add Event
+                    icon: mdi:calendar-plus
+                    tap_action:
+                      action: navigate
+                      navigation_path: /lovelace/calendar
+
+              # ── Column 2: 3 Scene placeholders ───────────────────────────
+              - type: vertical-stack
+                cards:
+                  - type: button
+                    entity: scene.morning        # replace with your scene
+                    name: Morning
+                    icon: mdi:weather-sunset-up
+                    show_state: false
+                    tap_action:
+                      action: call-service
+                      service: scene.turn_on
+                      target:
+                        entity_id: scene.morning
+
+                  - type: button
+                    entity: scene.evening        # replace with your scene
+                    name: Evening
+                    icon: mdi:weather-sunset-down
+                    show_state: false
+                    tap_action:
+                      action: call-service
+                      service: scene.turn_on
+                      target:
+                        entity_id: scene.evening
+
+                  - type: button
+                    entity: scene.night          # replace with your scene
+                    name: Night
+                    icon: mdi:weather-night
+                    show_state: false
+                    tap_action:
+                      action: call-service
+                      service: scene.turn_on
+                      target:
+                        entity_id: scene.night
+
+              # ── Column 3: 3 Automation placeholders ──────────────────────
+              - type: vertical-stack
+                cards:
+                  - type: button
+                    entity: automation.away_mode  # replace with your automation
+                    name: Away Mode
+                    icon: mdi:home-export-outline
+                    show_state: true
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+
+                  - type: button
+                    entity: automation.vacation_mode
+                    name: Vacation
+                    icon: mdi:airplane
+                    show_state: true
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+
+                  - type: button
+                    entity: automation.party_mode
+                    name: Party
+                    icon: mdi:party-popper
+                    show_state: true
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info

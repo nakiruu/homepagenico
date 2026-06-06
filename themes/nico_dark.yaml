@@ -1,0 +1,138 @@
+Nico Dark:
+  modes:
+    dark:
+      # ── Accent / Brand ───────────────────────────────────────────────────────
+      primary-color: "#3ecb9a"
+      accent-color: "#3ecb9a"
+
+      # ── Backgrounds ──────────────────────────────────────────────────────────
+      primary-background-color: "#111113"
+      secondary-background-color: "#0e0e10"
+      lovelace-background: "#111113"
+
+      # ── Cards ────────────────────────────────────────────────────────────────
+      card-background-color: "#18181b"
+      ha-card-background: "#18181b"
+      ha-card-border-color: "#282830"
+      ha-card-border-width: "1px"
+      ha-card-border-radius: "13px"
+      ha-card-box-shadow: "none"
+
+      # ── Text ─────────────────────────────────────────────────────────────────
+      primary-text-color: "#e4e4e8"
+      secondary-text-color: "#68686f"
+      text-primary-color: "#e4e4e8"
+      disabled-text-color: "#333338"
+      text-accent-color: "#3ecb9a"
+
+      # ── Dividers ─────────────────────────────────────────────────────────────
+      divider-color: "#282830"
+
+      # ── App Header ───────────────────────────────────────────────────────────
+      app-header-background-color: "#0e0e10"
+      app-header-text-color: "#e4e4e8"
+      app-header-selection-bar-color: "#3ecb9a"
+      app-header-edit-background-color: "#0e0e10"
+      app-header-edit-text-color: "#e4e4e8"
+
+      # ── Sidebar ──────────────────────────────────────────────────────────────
+      sidebar-background-color: "#0e0e10"
+      sidebar-text-color: "#e4e4e8"
+      sidebar-selected-background-color: "rgba(62,203,154,.13)"
+      sidebar-selected-text-color: "#3ecb9a"
+      sidebar-icon-color: "#68686f"
+      sidebar-selected-icon-color: "#3ecb9a"
+      sidebar-border-color: "#282830"
+
+      # ── Switches & Controls ───────────────────────────────────────────────────
+      switch-checked-color: "#3ecb9a"
+      switch-checked-button-color: "#ffffff"
+      switch-checked-track-color: "rgba(62,203,154,.4)"
+      switch-unchecked-color: "#282830"
+      switch-unchecked-button-color: "#68686f"
+      switch-unchecked-track-color: "#282830"
+      slider-color: "#3ecb9a"
+      slider-secondary-color: "rgba(62,203,154,.2)"
+      slider-bar-color: "#282830"
+      mdc-theme-primary: "#3ecb9a"
+      mdc-theme-secondary: "#3ecb9a"
+      mdc-theme-on-primary: "#111113"
+
+      # ── Inputs ───────────────────────────────────────────────────────────────
+      input-fill-color: "#18181b"
+      input-dropdown-icon-color: "#68686f"
+      input-ink-color: "#e4e4e8"
+      input-label-ink-color: "#68686f"
+      input-idle-line-color: "#282830"
+      input-hover-line-color: "#3ecb9a"
+      input-disabled-fill-color: "#18181b"
+      input-disabled-ink-color: "#333338"
+      input-disabled-line-color: "#282830"
+
+      # ── Status Colors ─────────────────────────────────────────────────────────
+      error-color: "#f06263"
+      warning-color: "#f0c06b"
+      success-color: "#52d48b"
+      info-color: "#5c9cf5"
+
+      # ── State Colors ─────────────────────────────────────────────────────────
+      state-active-color: "#3ecb9a"
+      state-inactive-color: "#333338"
+      state-unavailable-color: "#282830"
+      state-on-color: "#3ecb9a"
+      state-off-color: "#282830"
+      state-home-color: "#3ecb9a"
+      state-not_home-color: "#68686f"
+      state-alert-color: "#f06263"
+      state-warning-color: "#f0c06b"
+
+      # ── Paper / Material Elements ─────────────────────────────────────────────
+      paper-listbox-background-color: "#18181b"
+      paper-listbox-color: "#e4e4e8"
+      paper-item-icon-color: "#68686f"
+      paper-item-icon-active-color: "#3ecb9a"
+      paper-card-header-color: "#e4e4e8"
+      paper-dialog-background-color: "#18181b"
+      paper-tooltip-background: "#282830"
+      paper-tooltip-text-color: "#e4e4e8"
+
+      # ── Table ────────────────────────────────────────────────────────────────
+      table-row-background-color: "#18181b"
+      table-row-alternative-background-color: "#1e1e22"
+      data-table-background-color: "#18181b"
+
+      # ── Chips ────────────────────────────────────────────────────────────────
+      ha-chip-background-color: "#282830"
+      ha-chip-text-color: "#e4e4e8"
+      ha-chip-border-color: "#282830"
+
+      # ── Dialog ───────────────────────────────────────────────────────────────
+      ha-dialog-background: "#18181b"
+      ha-dialog-title-font-size: "18px"
+      mdc-dialog-scrim-color: "rgba(0,0,0,.6)"
+
+      # ── Scrollbar ────────────────────────────────────────────────────────────
+      scrollbar-thumb-color: "#282830"
+
+      # ── Label / Badge ─────────────────────────────────────────────────────────
+      label-badge-background-color: "#18181b"
+      label-badge-text-color: "#e4e4e8"
+      label-badge-red: "#f06263"
+      label-badge-green: "#52d48b"
+      label-badge-yellow: "#f0c06b"
+      label-badge-blue: "#5c9cf5"
+      label-badge-gray: "#68686f"
+
+      # ── Energy Dashboard ──────────────────────────────────────────────────────
+      energy-grid-consumption-color: "#3ecb9a"
+      energy-grid-return-color: "#5c9cf5"
+      energy-solar-color: "#f0c06b"
+      energy-battery-out-color: "#f06263"
+      energy-battery-in-color: "#52d48b"
+      energy-home-color: "#e4e4e8"
+
+      # ── Font ─────────────────────────────────────────────────────────────────
+      # Requires Space Grotesk loaded via a resource or browser font
+      ha-font-family: "'Space Grotesk', system-ui, -apple-system, sans-serif"
+      ha-heading-font-family: "'Space Grotesk', system-ui, -apple-system, sans-serif"
+      ha-card-header-font-family: "'Space Grotesk', system-ui, -apple-system, sans-serif"

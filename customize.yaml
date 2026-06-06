@@ -1,0 +1,5 @@
+# Entity customizations — override friendly names, icons, etc.
+# Example:
+# light.all_lights:
+#   friendly_name: All Lights
+#   icon: mdi:lightbulb-group
